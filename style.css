@@ -1,0 +1,394 @@
+:root {
+    /* プラチナテーマのカラー定義 */
+    --os-bg-base: #536f96; /* デフォルトのデスクトップ色 */
+    --os-win-grey: #e8e8e8; /* 明るめのプラチナグレー */
+    --os-win-dark-grey: #c0c0c0;
+    
+    --win-border-outer-light: #ffffff;
+    --win-border-outer-dark: #000000;
+    --win-border-inner-light: #ffffff;
+    --win-border-inner-dark: #808080;
+    
+    --win-title-stripe-1: #dedede;
+    --win-title-stripe-2: #c0c0c0;
+    --win-scroll-thumb: #9999ff; /* プラチナブルー */
+    
+    --sys-font: 'VT323', 'DotGothic16', monospace;
+}
+
+body {
+    font-family: var(--sys-font);
+    overflow: hidden;
+    background-color: var(--os-bg-base);
+    background-image: 
+        linear-gradient(45deg, #404040 25%, transparent 25%, transparent 75%, #404040 75%, #404040),
+        linear-gradient(45deg, #606060 25%, transparent 25%, transparent 75%, #606060 75%, #606060);
+    background-size: 4px 4px; /* チェッカーパターン */
+    background-position: 0 0, 2px 2px;
+    user-select: none;
+    cursor: default;
+}
+
+/* レトロなスクロールバー (プラチナスタイル) */
+::-webkit-scrollbar {
+    width: 16px;
+    background: #e0e0e0;
+    border-left: 1px solid #808080;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--win-scroll-thumb);
+    border: 1px solid #404040;
+    box-shadow: inset 1px 1px 0px #fff, inset -1px -1px 0px #808080;
+}
+::-webkit-scrollbar-button {
+    background: #c0c0c0;
+    height: 16px;
+    border: 1px solid #404040;
+    box-shadow: inset 1px 1px 0 #fff;
+}
+
+/* UIコンポーネント: システムメニューバー */
+.sys-bar {
+    background: #f0f0f0; 
+    border-bottom: 1px solid #404040;
+    box-shadow: 0 2px 2px rgba(0,0,0,0.2);
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    position: relative;
+    z-index: 10000; /* ウィンドウより常に上に表示 */
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* ... 既存のスタイル ... */
+
+/* スマホ用ドロップダウンメニュー (OS 9スタイル) */
+.mobile-menu {
+    position: absolute;
+    top: 28px;
+    right: 4px; /* Align to right */
+    left: auto;
+    background: #e0e0e0;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    z-index: 10001; /* Above sys-bar */
+    width: 240px; 
+    display: flex;
+    flex-direction: column;
+    padding: 2px 0;
+    font-family: var(--sys-font);
+}
+
+/* Menu Item */
+.menu-item {
+    padding: 0 12px;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+.menu-item:hover {
+    background-color: #000080;
+    color: white;
+}
+
+/* Platinum Window Style */
+.window {
+    background: var(--os-win-grey);
+    border: 1px solid #000;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    /* Outer Bevel */
+    outline: 1px solid #e0e0e0;
+}
+
+.window-header {
+    height: 24px;
+    margin-bottom: 0px; /* Reduced to connect with info bar */
+    /* Pinstripe Effect */
+    background: repeating-linear-gradient(
+        0deg,
+        var(--win-title-stripe-2),
+        var(--win-title-stripe-2) 1px,
+        var(--win-title-stripe-1) 1px,
+        var(--win-title-stripe-1) 2px
+    );
+    border: 1px solid #808080;
+    border-bottom: 1px solid #404040;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center Title */
+    padding: 0 4px;
+    cursor: grab;
+    position: relative;
+}
+
+.window-info-bar {
+    background: #e0e0e0;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+    border-bottom: 1px solid #404040;
+    padding: 2px 4px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.window.active .window-header {
+    /* Active Pinstripe - slightly higher contrast or different shade if desired, 
+       but Platinum usually just looks 'enabled' */
+    background: repeating-linear-gradient(
+        0deg,
+        #b0b0b0,
+        #b0b0b0 1px,
+        #e0e0e0 1px,
+        #e0e0e0 2px
+    );
+}
+
+.window-title {
+    background: var(--os-win-grey);
+    padding: 0 8px;
+    font-size: 1.1rem;
+    color: #000;
+    font-weight: bold;
+    z-index: 2;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+}
+
+.btn-close {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #404040;
+    background: #fff;
+    cursor: pointer;
+    position: absolute;
+    left: 8px;
+    box-shadow: inset 1px 1px 0 #000;
+}
+.btn-close:active {
+    background: #404040;
+}
+
+.window-content {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #808080;
+    border-right-color: #fff; /* Inset effect */
+    border-bottom-color: #fff;
+    box-shadow: inset 1px 1px 0 #000; /* Deep inset */
+    overflow: auto;
+    position: relative;
+    padding: 2px;
+}
+
+/* Finder View Icons inside Window */
+.finder-grid {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+}
+
+.finder-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.finder-icon .icon-img {
+    margin-bottom: 4px;
+}
+
+.finder-icon:hover .icon-img {
+    filter: brightness(0.8);
+}
+.finder-icon:hover .icon-label {
+    background: var(--win-title-stripe-1);
+    border: 1px dotted #808080;
+}
+
+.content-inner {
+    padding: 1.5rem;
+    font-family: var(--sys-font);
+    font-size: 1.1rem; 
+    color: #000;
+    line-height: 1.4;
+}
+
+/* Desktop Icons */
+.icon-container {
+    position: absolute;
+    cursor: pointer; 
+    z-index: 1;
+    width: 80px;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.icon-img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 4px;
+    filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.3));
+}
+
+.icon-label {
+    background: rgba(255,255,255,0.7);
+    padding: 2px 6px;
+    font-size: 1rem;
+    border: 1px dashed transparent;
+    pointer-events: auto;
+    margin-top: 2px;
+}
+
+.icon-container.selected .icon-img {
+    filter: brightness(0.6) sepia(1) hue-rotate(180deg) saturate(2); /* Darkish Blue tint */
+}
+.icon-container.selected .icon-label {
+    background: #000080;
+    color: white;
+    border: 1px dotted white;
+}
+
+/* Retro Button */
+.retro-btn {
+    background: #d0d0d0;
+    border: 1px solid #404040;
+    box-shadow: inset 1px 1px 0 #fff;
+    padding: 4px 16px;
+    font-family: var(--sys-font);
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 2px;
+}
+.retro-btn:active {
+    box-shadow: inset 1px 1px 2px #000;
+    background: #c0c0c0;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 640px) {
+    .window {
+        width: 95% !important;
+        height: 70% !important;
+        left: 2.5% !important;
+        top: 50px !important;
+    }
+
+    /* Hide desktop menu items on mobile (already handled by Tailwind hidden sm:flex) */
+}
+
+/* Mobile Dropdown Menu (OS 9 Style) */
+.mobile-menu {
+    position: absolute;
+    top: 28px;
+    left: 4px;
+    background: #e0e0e0;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    z-index: 200;
+    width: 240px; /* Slightly wider for icons */
+    display: flex;
+    flex-direction: column;
+    padding: 2px 0;
+    font-family: var(--sys-font);
+}
+
+.mobile-menu-item {
+    padding: 3px 12px; /* Adjusted padding */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    color: #000;
+    gap: 8px; /* Space between icon and text */
+}
+
+.mobile-menu-item:hover {
+    background: #000080;
+    color: white;
+}
+
+/* Icon inside menu */
+.menu-icon-img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.mobile-menu-separator {
+    height: 1px;
+    background: #808080;
+    border-bottom: 1px solid #fff;
+    margin: 4px 0;
+    width: 100%;
+}
+
+/* Finder List View (for Blog) */
+.finder-list-container {
+    width: 100%;
+    font-family: var(--sys-font);
+    font-size: 1rem;
+}
+
+.finder-list-header {
+    display: flex;
+    background: #e0e0e0;
+    border-bottom: 1px solid #808080;
+    font-weight: bold;
+}
+
+.finder-col-header {
+    padding: 2px 6px;
+    border-right: 1px solid #808080;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.finder-list-row {
+    display: flex;
+    padding: 2px 0;
+    cursor: pointer;
+    align-items: center;
+}
+
+.finder-list-row:nth-child(even) {
+    background-color: #f0f0f0;
+}
+
+.finder-list-row:hover {
+    background-color: #000080;
+    color: white;
+}
+
+.finder-col {
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+/* Width utilities for list view */
+.w-name { width: 50%; display: flex; align-items: center; gap: 6px; }
+.w-date { width: 30%; }
+.w-size { width: 10%; }
+.w-kind { width: 10%; }

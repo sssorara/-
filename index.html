@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Designer Portfolio - OS 9 Style v3</title>
+    <!-- Google Fonts: VT323 for English pixel font, DotGothic16 for Japanese pixel font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+
+  <body class="h-screen w-screen overflow-hidden">
+    <!-- メニューバー (グレー) -->
+    <div class="sys-bar flex justify-between select-none">
+        <div class="flex items-center space-x-1">
+            <!-- 左側: 静的なAppleロゴとアプリ名 -->
+             <div class="menu-item font-bold text-xl px-4 sm:px-2">
+                🍎 <span class="ml-1 text-base sm:hidden">Finder</span>
+            </div>
+            
+            <!-- デスクトップ用: 標準メニュー項目 -->
+            <div class="hidden sm:flex h-full">
+                <div class="menu-item" onclick="openWindow('about')">About</div>
+                <div class="menu-item" onclick="openWindow('works')">Works</div>
+                <div class="menu-item" onclick="openWindow('blog')">Blog</div>
+                <div class="menu-item" onclick="openWindow('contact')">Contact</div>
+            </div>
+        </div>
+        
+        <!-- 右側: 時計 & アプリケーションメニュー (スマホ用トリガー) -->
+        <div id="app-menu-btn" class="flex items-center h-full pr-4 cursor-pointer" onclick="toggleMobileMenu()">
+            <span id="clock" class="mr-4 text-lg">Mon 10:00 AM</span> <!-- 日付と時刻 -->
+            <div class="flex items-center border-l border-gray-400 pl-2 h-full">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/></svg>" alt="Finder" class="w-4 h-4 mr-1">
+                <span class="text-lg">Finder</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- スマホ用ドロップダウンメニュー (CSSで右端に配置) -->
+    <div id="mobile-menu" class="mobile-menu" style="display: none;">
+        <div class="mobile-menu-item" onclick="openWindow('about'); toggleMobileMenu()">
+            <img src="img/about-icon.png" class="menu-icon-img" alt="icon">
+            <span>About This Computer...</span>
+        </div>
+        <div class="mobile-menu-separator"></div>
+        <div class="mobile-menu-item" onclick="openWindow('about'); toggleMobileMenu()">
+            <img src="img/about-icon.png" class="menu-icon-img" alt="icon">
+            <span>About Me</span>
+        </div>
+        <div class="mobile-menu-item" onclick="openWindow('works'); toggleMobileMenu()">
+            <img src="img/work-icon.png" class="menu-icon-img" alt="icon">
+            <span>My Works</span>
+        </div>
+        <div class="mobile-menu-item" onclick="openWindow('blog'); toggleMobileMenu()">
+             <img src="img/blog-icon.png" class="menu-icon-img" alt="icon">
+            <span>Blog</span>
+        </div>
+        <div class="mobile-menu-item" onclick="openWindow('contact'); toggleMobileMenu()">
+            <img src="img/contact-icon.png" class="menu-icon-img" alt="icon">
+            <span>Contact</span>
+        </div>
+    </div>
+
+    <!-- デスクトップエリア -->
+    <div id="desktop" class="relative w-full h-full">
+      <!-- ドラッグ可能なアイコン (シングルクリックで開くようにJSで制御) -->
+      <div
+        class="icon-container"
+        style="top: 40px; right: 20px"
+        data-target="about"
+      >
+        <div class="desktop-icon">
+          <img src="img/about-icon.png" class="icon-img" alt="About Me">
+          <span class="icon-label">About Me</span>
+        </div>
+      </div>
+
+      <div
+        class="icon-container"
+        style="top: 140px; right: 20px"
+        data-target="works"
+      >
+        <div class="desktop-icon">
+          <img src="img/work-icon.png" class="icon-img" alt="Works">
+          <span class="icon-label">Works</span>
+        </div>
+      </div>
+
+      <div
+        class="icon-container"
+        style="top: 240px; right: 20px"
+        data-target="blog"
+      >
+        <div class="desktop-icon">
+          <img src="img/blog-icon.png" class="icon-img" alt="Blog">
+          <span class="icon-label">Blog</span>
+        </div>
+      </div>
+
+      <div
+        class="icon-container"
+        style="top: 340px; right: 20px"
+        data-target="contact"
+      >
+        <div class="desktop-icon">
+          <img src="img/contact-icon.png" class="icon-img" alt="Contact">
+          <span class="icon-label">Contact</span>
+        </div>
+      </div>
+
+      <div
+        class="icon-container"
+        style="bottom: 40px; right: 20px"
+        data-target="trash"
+      >
+        <div class="desktop-icon">
+          <!-- ゴミ箱アイコン -->
+          <svg
+            class="icon-img"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M10 12H38V42H10V12Z"
+              fill="#bfbfbf"
+              stroke="black"
+              stroke-width="2"
+            />
+            <path
+              d="M14 12V42M20 12V42M26 12V42M32 12V42"
+              stroke="black"
+              stroke-width="1"
+            />
+            <rect
+              x="8"
+              y="6"
+              width="32"
+              height="6"
+              fill="#bfbfbf"
+              stroke="black"
+              stroke-width="2"
+            />
+            <rect
+              x="18"
+              y="2"
+              width="12"
+              height="4"
+              fill="#bfbfbf"
+              stroke="black"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="icon-label">Trash</span>
+        </div>
+      </div>
+
+      <!-- ウィンドウ (サイズ拡大) -->
+
+      <!-- About Me Window -->
+      <div
+        id="win-about"
+        class="window active"
+        style="top: 60px; left: 80px; width: 1000px; height: 500px"
+      >
+        <div class="window-header">
+          <div class="btn-close" onclick="closeWindow('about')"></div>
+          <div class="window-title">About Me</div>
+          <div class="w-3"></div>
+        </div>
+        <div class="window-content">
+          <div class="content-inner">
+            <div class="flex flex-col items-center mb-8">
+              <div
+                class="w-24 h-24 bg-gray-300 border-2 border-gray-600 mb-4 flex items-center justify-center overflow-hidden"
+              >
+                <!-- Avatar SVG -->
+                <svg viewBox="0 0 24 24" class="w-20 h-20 text-gray-600">
+                  <path
+                    fill="currentColor"
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"
+                  />
+                </svg>
+              </div>
+              <h2 class="text-3xl mb-1">Tanaka hanako</h2>
+              <p class="text-gray-600">Digital Designer / Developer</p>
+            </div>
+
+            <div class="prose max-w-none">
+              <h3 class="text-xl border-b-2 border-gray-800 mb-4 pb-1">
+                Introduction
+              </h3>
+              <p class="mb-6">
+                2001年生まれ、大阪在住のデザイナーです。<br />
+                「懐かしく、新しい」をテーマに、レトロなインターフェースの美学を現代のWeb技術で表現しています。
+              </p>
+
+              <h3 class="text-xl border-b-2 border-gray-800 mb-4 pb-1">
+                Skills
+              </h3>
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <ul class="list-none space-y-2">
+                  <li>💾 UI/UX Design</li>
+                  <li>💾 HTML/CSS/JS</li>
+                  <li>💾 React/Next.js</li>
+                </ul>
+                <ul class="list-none space-y-2">
+                  <li>🎨 Figma</li>
+                  <li>🎨 Photoshop</li>
+                  <li>🎨 Pixel Art</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Works Window -->
+      <div
+        id="win-works"
+        class="window"
+        style="
+          top: 90px;
+          left: 120px;
+          width: 600px; /* Reset to standard size */
+          height: 400px;
+          display: none;
+        "
+      >
+        <div class="window-header">
+          <div class="btn-close" onclick="closeWindow('works')"></div>
+          <div class="window-title">My Works</div>
+          <div class="w-3"></div>
+        </div>
+        <div class="window-info-bar">
+             3 items, 1.2 GB available
+        </div>
+        <div class="window-content bg-white">
+          <div class="finder-grid">
+              
+              <!-- Icon Link 1 -->
+              <div class="finder-icon" onclick="openWindow('project-1')">
+                  <img src="img/work-icon.png" class="icon-img" alt="Folder">
+                  <span class="icon-label">Retro Web</span>
+              </div>
+
+               <!-- Icon Link 2 -->
+               <div class="finder-icon" onclick="openWindow('project-2')">
+                  <img src="img/work-icon.png" class="icon-img" alt="Folder">
+                  <span class="icon-label">Mobile App</span>
+              </div>
+
+               <!-- Icon Link 3 -->
+               <div class="finder-icon" onclick="openWindow('project-3')">
+                  <img src="img/work-icon.png" class="icon-img" alt="Folder">
+                  <span class="icon-label">Brand Logo</span>
+              </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Window: Project 1 -->
+      <div
+        id="win-project-1"
+        class="window"
+        style="top: 100px; left: 150px; width: 500px; height: 400px; display: none;"
+      >
+        <div class="window-header">
+            <div class="btn-close" onclick="closeWindow('project-1')"></div>
+            <div class="window-title">Retro Web</div>
+            <div class="w-3"></div>
+        </div>
+        <div class="window-content p-4">
+             <div class="h-48 bg-gray-200 mb-4 border border-gray-400 flex items-center justify-center overflow-hidden">
+                <img src="https://placehold.co/500x300/5a3e7a/FFF?text=Retro+Web" class="object-cover w-full h-full">
+             </div>
+             <h2 class="text-2xl mb-2">Retro Web System</h2>
+             <p class="text-gray-700">A web design project focusing on 90s aesthetics using modern CSS. <br> 2023 - Web Design</p>
+        </div>
+      </div>
+
+      <!-- Detail Window: Project 2 -->
+      <div
+        id="win-project-2"
+        class="window"
+        style="top: 120px; left: 170px; width: 500px; height: 400px; display: none;"
+      >
+        <div class="window-header">
+            <div class="btn-close" onclick="closeWindow('project-2')"></div>
+            <div class="window-title">Mobile App</div>
+            <div class="w-3"></div>
+        </div>
+        <div class="window-content p-4">
+             <div class="h-48 bg-gray-200 mb-4 border border-gray-400 flex items-center justify-center overflow-hidden">
+                <img src="https://placehold.co/500x300/000080/FFF?text=App+UI" class="object-cover w-full h-full">
+             </div>
+             <h2 class="text-2xl mb-2">Mobile App UI</h2>
+             <p class="text-gray-700">User interface design for a productivity mobile application. <br> 2024 - UI/UX</p>
+        </div>
+      </div>
+
+      <!-- Detail Window: Project 3 -->
+      <div
+        id="win-project-3"
+        class="window"
+        style="top: 140px; left: 190px; width: 500px; height: 400px; display: none;"
+      >
+        <div class="window-header">
+            <div class="btn-close" onclick="closeWindow('project-3')"></div>
+            <div class="window-title">Brand Logo</div>
+            <div class="w-3"></div>
+        </div>
+        <div class="window-content p-4">
+             <div class="h-48 bg-gray-200 mb-4 border border-gray-400 flex items-center justify-center overflow-hidden">
+                <img src="https://placehold.co/500x300/008000/FFF?text=Logo" class="object-cover w-full h-full">
+             </div>
+             <h2 class="text-2xl mb-2">Brand Identity</h2>
+             <p class="text-gray-700">Logo and brand identity design for a local coffee shop. <br> 2022 - Branding</p>
+        </div>
+      </div>
+
+      <!-- Blog Window (New) -->
+      <!-- Blog Window (New List View) -->
+      <div
+        id="win-blog"
+        class="window"
+        style="
+          top: 110px;
+          left: 160px;
+          width: 600px;
+          height: 500px;
+          display: none;
+        "
+      >
+        <div class="window-header">
+          <div class="btn-close" onclick="closeWindow('blog')"></div>
+          <div class="window-title">Blog</div>
+          <div class="w-3"></div>
+        </div>
+        <div class="window-info-bar">
+             2 items, 1.2 GB available
+        </div>
+        <div class="window-content bg-white p-0">
+             <div class="finder-list-container">
+                 <!-- Headers -->
+                 <div class="finder-list-header">
+                     <div class="finder-col-header w-name">Name</div>
+                     <div class="finder-col-header w-date">Date Modified</div>
+                     <div class="finder-col-header w-size">Size</div>
+                     <div class="finder-col-header w-kind">Kind</div>
+                 </div>
+                 
+                 <!-- Row 1 -->
+                 <div class="finder-list-row" onclick="openWindow('blog-post-1')">
+                     <div class="finder-col w-name">
+                          <img src="img/blog-icon.png" width="16" height="16" alt="doc">
+                          <span>デザインの流行.txt</span>
+                     </div>
+                     <div class="finder-col w-date">Dec 10, 2024, 10:00 AM</div>
+                     <div class="finder-col w-size">4 KB</div>
+                     <div class="finder-col w-kind">Text</div>
+                 </div>
+
+                  <!-- Row 2 -->
+                  <div class="finder-list-row" onclick="openWindow('blog-post-2')">
+                     <div class="finder-col w-name">
+                          <img src="img/blog-icon.png" width="16" height="16" alt="doc">
+                          <span>リニューアル.txt</span>
+                     </div>
+                     <div class="finder-col w-date">Nov 25, 2024, 4:00 PM</div>
+                     <div class="finder-col w-size">2 KB</div>
+                     <div class="finder-col w-kind">Text</div>
+                 </div>
+             </div>
+        </div>
+      </div>
+
+      <!-- Blog Detail 1 -->
+      <div id="win-blog-post-1" class="window" style="top: 130px; left: 200px; width: 400px; height: 400px; display: none;">
+          <div class="window-header">
+              <div class="btn-close" onclick="closeWindow('blog-post-1')"></div>
+              <div class="window-title">デザインの流行.txt</div>
+              <div class="w-3"></div>
+          </div>
+          <div class="window-content">
+              <div class="content-inner">
+                  <h2 class="text-xl font-bold mb-2">デザインの流行と回帰</h2>
+                  <p class="text-sm text-gray-500 mb-4">Posted on 2024.12.10</p>
+                  <p class="leading-relaxed">
+                      最近、Y2Kや平成レトロといった文脈で、古いOSのようなインターフェースが見直されています。
+                      フラットデザインが行き着いた先にある、ある種の「温かみ」としてのピクセルアートや、
+                      制約があった時代の「工夫」に人々は魅力を感じているのかもしれません。<br><br>
+                      このポートフォリオも、あえてスクロールバーやウィンドウの枠線を強調することで、
+                      「コンピュータを使っている」という感覚を思い出させるように設計しました。
+                  </p>
+              </div>
+          </div>
+      </div>
+
+       <!-- Blog Detail 2 -->
+       <div id="win-blog-post-2" class="window" style="top: 150px; left: 220px; width: 400px; height: 350px; display: none;">
+          <div class="window-header">
+              <div class="btn-close" onclick="closeWindow('blog-post-2')"></div>
+              <div class="window-title">リニューアル.txt</div>
+              <div class="w-3"></div>
+          </div>
+          <div class="window-content">
+              <div class="content-inner">
+                  <h2 class="text-xl font-bold mb-2">ポートフォリオをリニューアルしました</h2>
+                  <p class="text-sm text-gray-500 mb-4">Posted on 2024.11.25</p>
+                  <p class="leading-relaxed">
+                      Mac OS 9風のポートフォリオを作成しました。HTML/CSS/JSのみで構成されており、
+                      ウィンドウのドラッグ機能なども実装しています。<br><br>
+                      Tailwind CSSを使用しながらも、CSS Variablesやカスタムクラスを駆使して
+                      レトロな雰囲気を再現するのは楽しい挑戦でした。
+                  </p>
+              </div>
+          </div>
+      </div>
+
+      <!-- Contact Window -->
+      <div
+        id="win-contact"
+        class="window"
+        style="
+          top: 140px;
+          left: 200px;
+          width: 500px;
+          height: 450px;
+          display: none;
+        "
+      >
+        <div class="window-header">
+          <div class="btn-close" onclick="closeWindow('contact')"></div>
+          <div class="window-title">Contact</div>
+          <div class="w-3"></div>
+        </div>
+        <div class="window-content">
+          <div class="content-inner flex flex-col h-full">
+            <p class="mb-6">
+              Please feel free to contact me using the form below.<br />
+              お仕事のご依頼はこちらから。
+            </p>
+
+            <div class="space-y-4 flex-1">
+              <div>
+                <label class="block text-lg mb-1">Name:</label>
+                <input
+                  type="text"
+                  class="w-full border-2 border-gray-500 px-2 py-1 font-sans text-lg shadow-inner bg-white"
+                  placeholder="Your Name"
+                />
+              </div>
+              <div>
+                <label class="block text-lg mb-1">Email:</label>
+                <input
+                  type="email"
+                  class="w-full border-2 border-gray-500 px-2 py-1 font-sans text-lg shadow-inner bg-white"
+                  placeholder="email@example.com"
+                />
+              </div>
+              <div>
+                <label class="block text-lg mb-1">Message:</label>
+                <textarea
+                  class="w-full border-2 border-gray-500 px-2 py-1 font-sans text-lg h-32 shadow-inner bg-white"
+                  placeholder="Hello..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="flex justify-end mt-6">
+              <button class="retro-btn" onclick="alert('Sent!')">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
